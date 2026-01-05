@@ -1,55 +1,57 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+SYNC IMPACT REPORT
+Version change: 1.0.0 -> 1.0.0
+Added sections: Phase Focus, Strict Phase Boundaries, Minimalist Approach, Deterministic Workflow, In-Memory Focus, Console-First Implementation
+Removed sections: Previous principles about phase isolation, no future assumptions, etc.
+Modified principles: All principles updated to align with Phase 1 requirements
+Templates requiring updates:
+  - .specify/templates/plan-template.md: ⚠ Pending review
+  - .specify/templates/spec-template.md: ⚠ Pending review
+  - .specify/templates/tasks-template.md: ⚠ Pending review
+  - .specify/templates/agent-file-template.md: ⚠ Pending review
+  - .specify/templates/phr-template.prompt.md: ⚠ Pending review
+  - .specify/templates/checklist-template.md: ⚠ Pending review
+  - .specify/templates/adr-template.md: ⚠ Pending review
+Follow-up TODOs: None
+-->
+
+# Phase 1 – In-Memory Todo Console App Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Phase Focus: Foundation and Validation
+Phase 1 exists to establish a clean, deterministic foundation for the todo application by validating workflow discipline with a minimal in-memory implementation. This phase ensures core functionality works before adding complexity.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Strict Phase Boundaries
+All development in this phase must adhere to strict boundaries: no specifications, tasks, or implementation details beyond the core in-memory todo functionality. This prevents scope creep and maintains focus on the primary objective.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Minimalist Approach
+Simple solutions are prioritized over complex implementations. This phase focuses exclusively on core functionality without additional features or complexity that could derail the primary objective.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### Deterministic Workflow
+Development follows a deterministic workflow with clear, predictable steps. Each step builds on the previous one without assumptions about future phases or requirements.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### In-Memory Focus
+Development is strictly limited to in-memory storage solutions, avoiding any persistence mechanisms that would add complexity beyond the current phase's scope.
 
-### [PRINCIPLE_6_NAME]
+### Console-First Implementation
+The application starts with a console interface to ensure core logic is sound before considering any UI enhancements in future phases.
 
+## Constraints
+- In-memory storage only (no persistence)
+- Console interface only
+- Core CRUD operations only (no advanced features)
+- No external dependencies beyond core language libraries
 
-[PRINCIPLE__DESCRIPTION]
-
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
-
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+## Non-Goals
+- No database integration
+- No web or mobile UI
+- No advanced features beyond basic todo operations
+- No specifications beyond this phase
+- No task breakdowns or implementation details
+- No consideration of future phases or requirements
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
+All development must follow the specified principles; Changes to the phase scope require explicit approval; All code must align with the defined constraints and non-goals
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
-
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-01-05 | **Last Amended**: 2026-01-05
