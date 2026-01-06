@@ -1,9 +1,9 @@
 <!--
 SYNC IMPACT REPORT
-Version change: 1.0.0 -> 1.0.0
-Added sections: Phase Focus, Strict Phase Boundaries, Minimalist Approach, Deterministic Workflow, In-Memory Focus, Console-First Implementation
-Removed sections: Previous principles about phase isolation, no future assumptions, etc.
-Modified principles: All principles updated to align with Phase 1 requirements
+Version change: 1.0.0 -> 1.1.0
+Added sections: Persistence Mandate, File-Based Storage, Startup Task Loading, Deterministic State Management, Phase Continuity
+Removed sections: In-Memory Focus principle from Phase 1
+Modified principles: Updated constraints to allow file-based persistence
 Templates requiring updates:
   - .specify/templates/plan-template.md: ⚠ Pending review
   - .specify/templates/spec-template.md: ⚠ Pending review
@@ -15,43 +15,46 @@ Templates requiring updates:
 Follow-up TODOs: None
 -->
 
-# Phase 1 – In-Memory Todo Console App Constitution
+# Phase 2 – Persistent Todo Storage Constitution
 
 ## Core Principles
 
-### Phase Focus: Foundation and Validation
-Phase 1 exists to establish a clean, deterministic foundation for the todo application by validating workflow discipline with a minimal in-memory implementation. This phase ensures core functionality works before adding complexity.
+### Phase Focus: Persistence Implementation
+Phase 2 exists to implement persistent storage for the todo application while maintaining all existing functionality from Phase 1. This phase ensures tasks are preserved across application restarts without altering the core behavior.
 
-### Strict Phase Boundaries
-All development in this phase must adhere to strict boundaries: no specifications, tasks, or implementation details beyond the core in-memory todo functionality. This prevents scope creep and maintains focus on the primary objective.
+### Persistence Mandate
+All todo tasks must be saved to a local file-based storage mechanism and loaded on application startup. This ensures data persistence across application lifecycle events, which is fundamental to a functional todo application.
 
-### Minimalist Approach
-Simple solutions are prioritized over complex implementations. This phase focuses exclusively on core functionality without additional features or complexity that could derail the primary objective.
+### File-Based Storage
+Persistence must be implemented using a single local file with a structured format (JSON, YAML, or similar). No external databases, ORMs, or complex storage systems are permitted. The storage mechanism must be lightweight and reliable.
 
-### Deterministic Workflow
-Development follows a deterministic workflow with clear, predictable steps. Each step builds on the previous one without assumptions about future phases or requirements.
+### Startup Task Loading
+On application startup, the system must attempt to load existing tasks from the persistent storage file. If the file doesn't exist or is corrupted, the application should initialize with an empty task list and continue normal operation.
 
-### In-Memory Focus
-Development is strictly limited to in-memory storage solutions, avoiding any persistence mechanisms that would add complexity beyond the current phase's scope.
+### Deterministic State Management
+The application must maintain deterministic state transitions when persisting and loading tasks. Save operations should occur after every add/update/delete/toggle operation to ensure data consistency.
 
-### Console-First Implementation
-The application starts with a console interface to ensure core logic is sound before considering any UI enhancements in future phases.
+### Phase Continuity
+All functionality from Phase 1 must remain unchanged. The persistence layer should be transparent to the existing application logic, maintaining the same console interface and core CRUD operations without modification.
 
 ## Constraints
-- In-memory storage only (no persistence)
-- Console interface only
-- Core CRUD operations only (no advanced features)
-- No external dependencies beyond core language libraries
+- File-based persistence only (no databases or ORMs)
+- Single local storage file
+- Maintain all Phase 1 behavior and interfaces
+- Save tasks after every modification operation
+- Load tasks on application startup
+- No external dependencies beyond core language libraries for file operations
 
 ## Non-Goals
-- No database integration
 - No web or mobile UI
 - No advanced features beyond basic todo operations
-- No specifications beyond this phase
-- No task breakdowns or implementation details
+- No authentication or multi-user support
+- No cloud or network-based storage
+- No complex data migration strategies
 - No consideration of future phases or requirements
+- No database or ORM integration
 
 ## Governance
 All development must follow the specified principles; Changes to the phase scope require explicit approval; All code must align with the defined constraints and non-goals
 
-**Version**: 1.0.0 | **Ratified**: 2026-01-05 | **Last Amended**: 2026-01-05
+**Version**: 1.1.0 | **Ratified**: 2026-01-06 | **Last Amended**: 2026-01-06
