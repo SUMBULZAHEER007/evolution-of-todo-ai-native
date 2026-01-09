@@ -1,60 +1,39 @@
-<!--
-SYNC IMPACT REPORT
-Version change: 1.0.0 -> 1.1.0
-Added sections: Persistence Mandate, File-Based Storage, Startup Task Loading, Deterministic State Management, Phase Continuity
-Removed sections: In-Memory Focus principle from Phase 1
-Modified principles: Updated constraints to allow file-based persistence
-Templates requiring updates:
-  - .specify/templates/plan-template.md: ⚠ Pending review
-  - .specify/templates/spec-template.md: ⚠ Pending review
-  - .specify/templates/tasks-template.md: ⚠ Pending review
-  - .specify/templates/agent-file-template.md: ⚠ Pending review
-  - .specify/templates/phr-template.prompt.md: ⚠ Pending review
-  - .specify/templates/checklist-template.md: ⚠ Pending review
-  - .specify/templates/adr-template.md: ⚠ Pending review
-Follow-up TODOs: None
--->
-
-# Phase 2 – Persistent Todo Storage Constitution
+# Hackathon II - The Evolution of Todo Constitution
 
 ## Core Principles
 
-### Phase Focus: Persistence Implementation
-Phase 2 exists to implement persistent storage for the todo application while maintaining all existing functionality from Phase 1. This phase ensures tasks are preserved across application restarts without altering the core behavior.
+### I. Python 3.13 Modern Standards
+All code must utilize Python 3.13+ features where beneficial, including latest syntax, performance improvements, and standard library enhancements. Type hinting is mandatory for all public interfaces.
 
-### Persistence Mandate
-All todo tasks must be saved to a local file-based storage mechanism and loaded on application startup. This ensures data persistence across application lifecycle events, which is fundamental to a functional todo application.
+### II. CLI Interface
+Every functionality must be accessible via a command-line interface. Standard I/O protocols: arguments and stdin → processing → stdout for output, stderr for errors. Support both human-readable and JSON formats where appropriate.
 
-### File-Based Storage
-Persistence must be implemented using a single local file with a structured format (JSON, YAML, or similar). No external databases, ORMs, or complex storage systems are permitted. The storage mechanism must be lightweight and reliable.
+### III. Test-First (NON-NEGOTIABLE)
+Test-driven development is mandatory: Tests written first → User stories validated → Tests fail initially → Then implement functionality. Strict Red-Green-Refactor cycle enforcement.
 
-### Startup Task Loading
-On application startup, the system must attempt to load existing tasks from the persistent storage file. If the file doesn't exist or is corrupted, the application should initialize with an empty task list and continue normal operation.
+### IV. Clean Architecture
+Maintain separation of concerns with clear boundaries between presentation (CLI), business logic (domain), and infrastructure (persistence). Dependencies flow inward only.
 
-### Deterministic State Management
-The application must maintain deterministic state transitions when persisting and loading tasks. Save operations should occur after every add/update/delete/toggle operation to ensure data consistency.
+### V. Spec-Driven Consistency
+All implementations must strictly follow the defined specifications. Any deviation requires specification update first, then implementation changes.
 
-### Phase Continuity
-All functionality from Phase 1 must remain unchanged. The persistence layer should be transparent to the existing application logic, maintaining the same console interface and core CRUD operations without modification.
+### VI. In-Memory First
+For Phase 1, all data storage must be in-memory only. No persistent storage mechanisms (files, databases) allowed until later phases.
 
-## Constraints
-- File-based persistence only (no databases or ORMs)
-- Single local storage file
-- Maintain all Phase 1 behavior and interfaces
-- Save tasks after every modification operation
-- Load tasks on application startup
-- No external dependencies beyond core language libraries for file operations
+## Technology Stack Requirements
+- Python 3.13+
+- UV package manager
+- Type hinting throughout
+- Clean architecture patterns
+- Proper error handling and validation
 
-## Non-Goals
-- No web or mobile UI
-- No advanced features beyond basic todo operations
-- No authentication or multi-user support
-- No cloud or network-based storage
-- No complex data migration strategies
-- No consideration of future phases or requirements
-- No database or ORM integration
+## Development Workflow
+- Follow Spec-Kit Plus methodology: Specify → Plan → Tasks → Implement
+- All changes must have corresponding tests
+- Code reviews required for all pull requests
+- Maintain backward compatibility where possible
 
 ## Governance
-All development must follow the specified principles; Changes to the phase scope require explicit approval; All code must align with the defined constraints and non-goals
+This constitution supersedes all other development practices. Any amendments require formal documentation, team approval, and migration planning.
 
-**Version**: 1.1.0 | **Ratified**: 2026-01-06 | **Last Amended**: 2026-01-06
+**Version**: 1.0.0 | **Ratified**: 2026-01-10 | **Last Amended**: 2026-01-10

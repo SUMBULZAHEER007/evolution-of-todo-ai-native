@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: todo-ai-backend
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: todo-ai
+  template:
+    metadata:
+      labels:
+        app: todo-ai
+    spec:
+      containers:
+      - name: backend
+        image: todo-ai:phase4
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8000

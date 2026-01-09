@@ -1,150 +1,194 @@
-import os
+#!/usr/bin/env python3
+"""
+Todo CLI Application - In-Memory Implementation
+
+A command-line interface for managing todo tasks in memory.
+Features include: Add, List, Update, Delete, and Mark Complete.
+"""
+
 import sys
-from task_manager import TaskManager
-from persistence_service import PersistenceService
-from validation_service import (
-    validate_task_title,
-    validate_task_id_exists,
-    get_confirmation,
-    validate_task_operation,
-    Task as ValidationTask
-)
+import os
+from typing import Optional
+
+# Add the src directory to the path to import modules
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), '..'))
+
+from todo_manager import TodoManager
+
+
+def display_menu():
+    """Display the main menu options."""
+    print("\n--- Todo CLI App ---")
+    print("1. Add Task")
+    print("2. List Tasks")
+    print("3. Update Task")
+    print("4. Delete Task")
+    print("5. Toggle Task Status")
+    print("6. Exit")
+    print("--------------------")
+
+
+def get_user_input(prompt: str) -> str:
+    """
+    Get input from the user with a given prompt.
+
+    Args:
+        prompt: The prompt to display to the user
+
+    Returns:
+        The user's input as a string
+    """
+    try:
+        return input(prompt).strip()
+    except (EOFError, KeyboardInterrupt):
+        print("\n\nExiting application...")
+        sys.exit(0)
+
+
+def get_task_id_input(manager: TodoManager) -> Optional[int]:
+    """
+    Get a valid task ID from user input.
+
+    Args:
+        manager: The TodoManager instance to validate against
+
+    Returns:
+        The task ID if valid, None otherwise
+    """
+    task_id_str = get_user_input("Enter task ID: ")
+
+    try:
+        task_id = int(task_id_str)
+        # Validate that the task exists
+        if manager.get_task_by_id(task_id) is None:
+            print(f"Error: Task with ID {task_id} does not exist.")
+            return None
+        return task_id
+    except ValueError:
+        print("Error: Please enter a valid number for the task ID.")
+        return None
+
+
+def add_task(manager: TodoManager):
+    """Handle adding a new task."""
+    title = get_user_input("Enter task title: ")
+
+    if not title:
+        print("Error: Task title cannot be empty.")
+        return
+
+    description = get_user_input("Enter task description (optional, press Enter to skip): ")
+    description = description if description else None
+
+    task = manager.add_task(title, description)
+    print(f"Added task: {task}")
+
+
+def list_tasks(manager: TodoManager):
+    """Handle listing all tasks."""
+    tasks = manager.get_tasks()
+
+    if not tasks:
+        print("No tasks found.")
+        return
+
+    print("\nYour Tasks:")
+    for task in tasks:
+        status = "Completed" if task.completed else "Pending"
+        print(f"  {task} - {status}")
+        if task.description:
+            print(f"    Description: {task.description}")
+
+
+def update_task(manager: TodoManager):
+    """Handle updating an existing task."""
+    task_id = get_task_id_input(manager)
+    if task_id is None:
+        return
+
+    task = manager.get_task_by_id(task_id)
+    if task is None:
+        print(f"Task with ID {task_id} not found.")
+        return
+
+    print(f"Current title: {task.title}")
+    new_title = get_user_input("Enter new title (press Enter to keep current): ")
+    new_title = new_title if new_title else None
+
+    print(f"Current description: {task.description or 'None'}")
+    new_description = get_user_input("Enter new description (press Enter to keep current): ")
+    new_description = new_description if new_description != '' else None
+
+    updated_task = manager.update_task(task_id, new_title, new_description)
+    if updated_task:
+        print(f"Updated task: {updated_task}")
+    else:
+        print(f"Failed to update task with ID {task_id}.")
+
+
+def delete_task(manager: TodoManager):
+    """Handle deleting a task."""
+    task_id = get_task_id_input(manager)
+    if task_id is None:
+        return
+
+    task = manager.get_task_by_id(task_id)
+    if task is None:
+        print(f"Task with ID {task_id} not found.")
+        return
+
+    confirm = get_user_input(f"Are you sure you want to delete task '{task.title}'? (y/N): ")
+    if confirm.lower() in ['y', 'yes']:
+        deleted_task = manager.delete_task(task_id)
+        if deleted_task:
+            print(f"Deleted task: {deleted_task}")
+        else:
+            print(f"Failed to delete task with ID {task_id}.")
+    else:
+        print("Deletion cancelled.")
+
+
+def toggle_task_status(manager: TodoManager):
+    """Handle toggling a task's completion status."""
+    task_id = get_task_id_input(manager)
+    if task_id is None:
+        return
+
+    task = manager.toggle_task_status(task_id)
+    if task:
+        status = "completed" if task.completed else "pending"
+        print(f"Toggled task status: {task} - Now {status}")
+    else:
+        print(f"Failed to toggle task with ID {task_id}.")
+
 
 def main():
-    # Initialize persistence service
-    persistence_service = PersistenceService('data/todos.json')
-    
-    # Load tasks from file or initialize empty list
-    tasks = persistence_service.load_tasks()
-    
-    # Initialize task manager with loaded tasks
-    task_manager = TaskManager(tasks)
-    
+    """Main application loop."""
     print("Welcome to the Todo CLI App!")
-    print("Commands: add, list, update, delete, toggle, exit")
-    
+    print("This is an in-memory implementation - tasks will be lost when the app exits.")
+
+    manager = TodoManager()
+
     while True:
-        try:
-            command = input("\nEnter command: ").strip().lower()
-            
-            if command == 'add':
-                title = input("Enter task title: ").strip()
+        display_menu()
+        choice = get_user_input("Select an option (1-6): ")
 
-                # Validate task title before adding
-                is_valid, error_msg = validate_task_title(title)
-                if not is_valid:
-                    print(error_msg)
-                    continue
-
-                task = task_manager.add_task(title)
-                persistence_service.save_tasks(task_manager.get_tasks())
-                print(f"Added task: {task['id']}: {task['title']}")
-            
-            elif command == 'list':
-                tasks = task_manager.get_tasks()
-                if not tasks:
-                    print("No tasks found.")
-                else:
-                    for task in tasks:
-                        status = "✓" if task['completed'] else "○"
-                        print(f"{status} {task['id']}: {task['title']} (Created: {task['created_at']})")
-            
-            elif command == 'update':
-                try:
-                    task_id = int(input("Enter task ID to update: "))
-
-                    # Validate task ID exists before updating
-                    tasks = task_manager.get_tasks()
-                    validation_tasks = [ValidationTask(t['id'], t['title'], t['completed'], t['created_at']) for t in tasks]
-                    is_valid, error_msg = validate_task_id_exists(task_id, validation_tasks)
-                    if not is_valid:
-                        print(error_msg)
-                        continue
-
-                    new_title = input("Enter new title: ").strip()
-
-                    # Validate task title before updating
-                    is_valid, error_msg = validate_task_title(new_title)
-                    if not is_valid:
-                        print(error_msg)
-                        continue
-
-                    # Get confirmation before updating
-                    if not get_confirmation(f"Are you sure you want to update task {task_id}?"):
-                        print("Update operation cancelled.")
-                        continue
-
-                    updated_task = task_manager.update_task(task_id, new_title)
-                    if updated_task:
-                        persistence_service.save_tasks(task_manager.get_tasks())
-                        print(f"Updated task: {updated_task['id']}: {updated_task['title']}")
-                    else:
-                        print(f"Task with ID {task_id} not found.")
-                except ValueError:
-                    print("Invalid task ID. Please enter a number.")
-            
-            elif command == 'delete':
-                try:
-                    task_id = int(input("Enter task ID to delete: "))
-
-                    # Validate task ID exists before deleting
-                    tasks = task_manager.get_tasks()
-                    validation_tasks = [ValidationTask(t['id'], t['title'], t['completed'], t['created_at']) for t in tasks]
-                    is_valid, error_msg = validate_task_id_exists(task_id, validation_tasks)
-                    if not is_valid:
-                        print(error_msg)
-                        continue
-
-                    # Get confirmation before deleting
-                    if not get_confirmation(f"Are you sure you want to delete task {task_id}?"):
-                        print("Delete operation cancelled.")
-                        continue
-
-                    deleted_task = task_manager.delete_task(task_id)
-                    if deleted_task:
-                        persistence_service.save_tasks(task_manager.get_tasks())
-                        print(f"Deleted task: {deleted_task['id']}: {deleted_task['title']}")
-                    else:
-                        print(f"Task with ID {task_id} not found.")
-                except ValueError:
-                    print("Invalid task ID. Please enter a number.")
-            
-            elif command == 'toggle':
-                try:
-                    task_id = int(input("Enter task ID to toggle: "))
-
-                    # Validate task ID exists before toggling
-                    tasks = task_manager.get_tasks()
-                    validation_tasks = [ValidationTask(t['id'], t['title'], t['completed'], t['created_at']) for t in tasks]
-                    is_valid, error_msg = validate_task_id_exists(task_id, validation_tasks)
-                    if not is_valid:
-                        print(error_msg)
-                        continue
-
-                    toggled_task = task_manager.toggle_task(task_id)
-                    if toggled_task:
-                        persistence_service.save_tasks(task_manager.get_tasks())
-                        status = "completed" if toggled_task['completed'] else "pending"
-                        print(f"Toggled task: {toggled_task['id']}: {toggled_task['title']} ({status})")
-                    else:
-                        print(f"Task with ID {task_id} not found.")
-                except ValueError:
-                    print("Invalid task ID. Please enter a number.")
-            
-            elif command == 'exit':
-                print("Goodbye!")
-                sys.exit(0)
-            
-            else:
-                print("Unknown command. Available commands: add, list, update, delete, toggle, exit")
-        
-        except KeyboardInterrupt:
-            print("\nGoodbye!")
+        if choice == "1":
+            add_task(manager)
+        elif choice == "2":
+            list_tasks(manager)
+        elif choice == "3":
+            update_task(manager)
+        elif choice == "4":
+            delete_task(manager)
+        elif choice == "5":
+            toggle_task_status(manager)
+        elif choice == "6":
+            print("Goodbye!")
             sys.exit(0)
-        except Exception as e:
-            print(f"An error occurred: {str(e)}")
+        else:
+            print("Invalid option. Please select 1-6.")
+
 
 if __name__ == "__main__":
-    # Ensure data directory exists
-    os.makedirs('data', exist_ok=True)
     main()
