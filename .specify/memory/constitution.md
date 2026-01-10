@@ -1,51 +1,55 @@
-# Hackathon II - The Evolution of Todo Constitution
+# [PROJECT_NAME] Constitution
+<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
 
 ## Core Principles
 
-### I. Python 3.13 Modern Standards
-All code must utilize Python 3.13+ features where beneficial, including latest syntax, performance improvements, and standard library enhancements. Type hinting is mandatory for all public interfaces.
+### [PRINCIPLE_1_NAME]
+<!-- Example: I. Library-First -->
+[PRINCIPLE_1_DESCRIPTION]
+<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
 
-### II. Web API Interface
-Every functionality must be accessible via RESTful HTTP endpoints. Standard API protocols: JSON request/response bodies, proper HTTP status codes, and consistent error handling. Support both machine and human consumption.
+### [PRINCIPLE_2_NAME]
+<!-- Example: II. CLI Interface -->
+[PRINCIPLE_2_DESCRIPTION]
+<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
 
-### III. Test-First (NON-NEGOTIABLE)
-Test-driven development is mandatory: Tests written first → User stories validated → Tests fail initially → Then implement functionality. Strict Red-Green-Refactor cycle enforcement.
+### [PRINCIPLE_3_NAME]
+<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
+[PRINCIPLE_3_DESCRIPTION]
+<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
 
-### IV. Clean Architecture
-Maintain separation of concerns with clear boundaries between presentation (API), business logic (domain), and infrastructure (database). Dependencies flow inward only.
+### [PRINCIPLE_4_NAME]
+<!-- Example: IV. Integration Testing -->
+[PRINCIPLE_4_DESCRIPTION]
+<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
 
-### V. Spec-Driven Consistency
-All implementations must strictly follow the defined specifications. Any deviation requires specification update first, then implementation changes.
+### [PRINCIPLE_5_NAME]
+<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
+[PRINCIPLE_5_DESCRIPTION]
+<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
 
-### VI. Persistent Storage
-For Phase 2 and onwards, all data must be stored in a persistent database (PostgreSQL). No in-memory storage for production functionality.
+### [PRINCIPLE_6_NAME]
 
-### VII. Async Operations
-Leverage async/await patterns for I/O-bound operations to improve scalability and performance.
 
-### VIII. AI Integration
-For Phase 3 and onwards, integrate AI capabilities using modern frameworks like LangGraph or OpenAI Agents SDK. Ensure AI tools properly interface with existing business logic.
+[PRINCIPLE__DESCRIPTION]
 
-## Technology Stack Requirements
-- Python 3.13+
-- FastAPI for web framework
-- SQLModel for ORM/database modeling
-- Pydantic for data validation
-- Neon PostgreSQL for database
-- Next.js for frontend framework
-- LangGraph or OpenAI Agents SDK for AI capabilities
-- UV package manager
-- Type hinting throughout
-- Clean architecture patterns
-- Proper error handling and validation
+## [SECTION_2_NAME]
+<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
 
-## Development Workflow
-- Follow Spec-Kit Plus methodology: Specify → Plan → Tasks → Implement
-- All changes must have corresponding tests
-- Code reviews required for all pull requests
-- Maintain backward compatibility where possible
+[SECTION_2_CONTENT]
+<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+
+## [SECTION_3_NAME]
+<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+
+[SECTION_3_CONTENT]
+<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
 
 ## Governance
-This constitution supersedes all other development practices. Any amendments require formal documentation, team approval, and migration planning.
+<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-**Version**: 3.0.0 | **Ratified**: 2026-01-10 | **Last Amended**: 2026-01-10
+[GOVERNANCE_RULES]
+<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+
+**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
+<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
