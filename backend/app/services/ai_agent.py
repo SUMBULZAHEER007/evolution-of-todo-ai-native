@@ -17,6 +17,7 @@ from app.models.todo import TodoCreate, TodoUpdate
 from app.services.todo_service import TodoService
 from sqlmodel import Session
 from app.database.session import get_session
+from typing import Generator
 
 
 # Define the state structure
@@ -42,7 +43,7 @@ def create_todo_tool(title: str, description: Optional[str] = None) -> Dict:
         A dictionary with the result of the operation
     """
     # Get a session and create the service
-    with next(get_session()) as session:
+    for session in get_session():
         todo_service = TodoService(session)
         todo_create = TodoCreate(title=title, description=description)
         new_todo = todo_service.create_todo(todo_create)
@@ -61,7 +62,7 @@ def get_todos_tool() -> List[Dict]:
     Returns:
         A list of todo dictionaries
     """
-    with next(get_session()) as session:
+    for session in get_session():
         todo_service = TodoService(session)
         todos = todo_service.get_todos()
         return [
@@ -90,20 +91,19 @@ def update_todo_tool(todo_id: int, title: Optional[str] = None, description: Opt
     Returns:
         A dictionary with the result of the operation
     """
-    with next(get_session()) as session:
+    for session in get_session():
         todo_service = TodoService(session)
         update_data = TodoUpdate(
-            title=title if title is not None else ...,
-            description=description if description is not None else ...,
-            is_completed=is_completed if is_completed is not None else ...
+            title=title if title is not None else None,
+            description=description if description is not None else None,
+            is_completed=is_completed if is_completed is not None else None
         )
-        # Handle ellipsis in update
-        update_dict = update_data.model_dump()
-        # Remove keys with ellipsis values
-        update_dict = {k: v for k, v in update_dict.items() if v is not ...}
-        update_data = TodoUpdate(**update_dict)
+        # Handle None values in update
+        update_dict = update_data.model_dump(exclude_unset=True)
+        # Only include values that are actually provided
+        filtered_update_data = TodoUpdate(**update_dict)
 
-        updated_todo = todo_service.update_todo(todo_id, update_data)
+        updated_todo = todo_service.update_todo(todo_id, filtered_update_data)
         if updated_todo:
             return {
                 "status": "success",
@@ -128,7 +128,7 @@ def delete_todo_tool(todo_id: int) -> Dict:
     Returns:
         A dictionary with the result of the operation
     """
-    with next(get_session()) as session:
+    for session in get_session():
         todo_service = TodoService(session)
         success = todo_service.delete_todo(todo_id)
         if success:
