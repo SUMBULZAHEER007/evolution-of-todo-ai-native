@@ -12,7 +12,7 @@ from langchain_openai import ChatOpenAI
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.messages import BaseMessage, HumanMessage, AIMessage
 from langgraph.graph import StateGraph, START, END
-from langgraph.prebuilt import ToolExecutor, ToolInvocation
+from langgraph.prebuilt import ToolNode
 from app.models.todo import TodoCreate, TodoUpdate
 from app.services.todo_service import TodoService
 from sqlmodel import Session
@@ -167,7 +167,6 @@ def detect_language_tool(text: str) -> str:
 
 # Define tools list
 tools = [create_todo_tool, get_todos_tool, update_todo_tool, delete_todo_tool, detect_language_tool]
-tool_executor = ToolExecutor(tools=tools)
 
 
 # Define the function that determines whether to continue or not
@@ -214,26 +213,6 @@ def call_model(state: AgentState):
     return {"messages": [response]}
 
 
-# Define the function to execute tools
-def call_tool(state: AgentState):
-    # We identify the last message as the one with the tool call
-    last_message = state["messages"][-1]
-    # `tool_calls` is an attribute that `BaseMessage` has
-    tool_call = last_message.tool_calls[0]
-
-    # Execute the tool call
-    action = ToolInvocation(
-        tool=tool_call["name"],
-        tool_input=tool_call["args"]
-    )
-
-    # Execute the tool
-    response = tool_executor.invoke(action)
-
-    # Convert the response to an AI message
-    return {"messages": [AIMessage(content=str(response))]}
-
-
 def create_todo_agent():
     """
     Creates and compiles the LangGraph agent for todo management.
@@ -244,9 +223,11 @@ def create_todo_agent():
     # Define a new graph
     workflow = StateGraph(AgentState)
 
-    # Define the nodes we will cycle between
+    # Add the agent node
     workflow.add_node("agent", call_model)
-    workflow.add_node("tools", call_tool)
+
+    # Add the tools node using ToolNode
+    workflow.add_node("tools", ToolNode(tools))
 
     # Set the entrypoint as `agent`
     # This means that this node is the first one called

@@ -11,7 +11,7 @@ router = APIRouter()
 @router.post("/todos/", response_model=TodoResponse, status_code=201)
 async def create_todo(todo: TodoCreate, session: Session = Depends(get_session)) -> TodoResponse:
     """Create a new todo item."""
-    db_todo = Todo.model_validate(todo)
+    db_todo = Todo.model_validate(todo.model_dump())
     session.add(db_todo)
     session.commit()
     session.refresh(db_todo)

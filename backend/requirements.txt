@@ -1,12 +1,6 @@
-fastapi==0.115.0
-sqlmodel==0.0.22
-uvicorn==0.32.0
-python-dotenv==1.0.1
-asyncpg==0.30.0  # For PostgreSQL async driver
-psycopg2-binary  # Latest compatible version
-alembic==1.13.1
-langgraph
-langchain
+fastapi
+uvicorn
+sqlmodel
+langgraph>=0.2.0
 langchain-openai
-openai
-tiktoken
+python-dotenv
