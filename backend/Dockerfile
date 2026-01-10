@@ -1,15 +1,15 @@
-FROM python:3.13-slim
+FROM python:3.11-slim
 
 WORKDIR /app
 
-# Requirements copy karein (Jo backend folder ke andar hai)
+# Requirements file copy karein (jo backend folder ke root mein hai)
 COPY requirements.txt .
 
 # Dependencies install karein
 RUN pip install --no-cache-dir -r requirements.txt
 
-# Pura backend ka code copy karein (Backend folder ke andar ka material)
+# Pura backend ka code copy karein
 COPY . .
 
-# Uvicorn command ko update karein (app/main.py ke raste ke mutabiq)
+# Ab hum 'app' folder se main run karenge kyunki 'src' khatam ho chuka hai
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
