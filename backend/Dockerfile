@@ -11,5 +11,5 @@ RUN pip install --no-cache-dir -r requirements.txt
 # Pura backend ka code copy karein
 COPY . .
 
-# Ab hum 'app' folder se main run karenge kyunki 'src' khatam ho chuka hai
+# Purani line ko delete karke ye likhein:
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
