@@ -1,0 +1,31 @@
+# Phase 2: Full-Stack Evolution with FastAPI, Next.js, and Neon DB
+
+This commit represents the evolution to a full-stack web application with persistent storage.
+
+## Features Implemented:
+- FastAPI backend with async operations
+- Next.js frontend with TypeScript and Tailwind CSS
+- SQLModel for database modeling and ORM operations
+- Neon PostgreSQL integration for persistent storage
+- RESTful API endpoints for todo operations
+- Responsive web interface for todo management
+
+## Files Included:
+- backend/ - FastAPI application with all components
+- backend/app/main.py - FastAPI application entry point
+- backend/app/models/todo.py - SQLModel for todo table
+- backend/app/api/routes/todos.py - API endpoints for todo operations
+- backend/app/database/session.py - Database session management
+- backend/requirements.txt - Python dependencies
+- backend/pyproject.toml - Backend project configuration
+- frontend/ - Next.js application with all components
+- frontend/src/app/page.tsx - Main todo page
+- frontend/src/lib/api.ts - API service for backend communication
+- frontend/src/components/ChatInterface.tsx - Chat interface component
+
+## Technical Details:
+- Uses Python 3.13+ and async/await patterns
+- Implements clean architecture with separation of concerns
+- Integrates with Neon PostgreSQL for persistent storage
+- Frontend communicates with backend via REST API
+- Includes proper CORS configuration

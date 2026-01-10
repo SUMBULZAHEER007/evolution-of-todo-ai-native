@@ -1,0 +1,25 @@
+# Phase 3: AI-Native Integration using LangGraph and Urdu/English support
+
+This commit represents the integration of an AI chatbot for natural language todo management.
+
+## Features Implemented:
+- AI agent using LangGraph for conversational todo management
+- Natural language processing for todo operations
+- Support for both English and Urdu language inputs
+- Tool integration allowing AI to call todo service functions
+- Chat interface integrated into the web application
+- Multi-turn conversation support with context retention
+
+## Files Included:
+- backend/app/services/ai_agent.py - LangGraph AI agent implementation
+- backend/app/services/todo_service.py - Business logic for todo operations
+- backend/app/api/routes/chat.py - API endpoints for chat functionality
+- frontend/src/components/ChatInterface.tsx - Interactive chat UI component
+- Various updates to main page to integrate chat functionality
+
+## Technical Details:
+- Uses LangGraph for conversational AI flows
+- Implements tool calling for database operations
+- Supports multilingual (English/Urdu) input processing
+- Maintains conversation context across interactions
+- Integrates seamlessly with existing todo functionality

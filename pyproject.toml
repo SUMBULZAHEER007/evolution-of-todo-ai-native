@@ -1,7 +1,21 @@
 [project]
-name = "hackathon-ii-todo"
-version = "0.1.0"
-description = "Add your description here"
+name = "hackathon-ii-todo-monorepo"
+version = "1.0.0"
+description = "Monorepo for the Hackathon II Todo application with multiple phases"
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = []
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+
+[project.optional-dependencies]
+dev = [
+    "backend",
+]
+
+[tool.uv.workspace]
+members = [
+    "backend",
+    "frontend"
+]
