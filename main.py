@@ -15,9 +15,10 @@ import os
 import sys
 from pathlib import Path
 
-# Add the backend directory to the path so we can import the app
-backend_dir = Path(__file__).parent / "backend"
-sys.path.insert(0, str(backend_dir))
+# Add the backend directory to the Python path so we can import the app
+backend_path = str(Path(__file__).parent / "backend")
+if backend_path not in sys.path:
+    sys.path.insert(0, backend_path)
 
 # Import the main FastAPI app from the backend
 from app.main import app
@@ -30,7 +31,7 @@ if __name__ == "__main__":
     import uvicorn
     port = int(os.environ.get("PORT", 8000))
     uvicorn.run(
-        "main:app",  # This refers to this file's app variable
+        "app.main:app",  # This refers to the backend's app
         host="0.0.0.0",
         port=port,
         reload=True
